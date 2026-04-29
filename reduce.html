@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Return Policy — SARY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #090e16;
+      --navy2: #0d1420;
+      --gold: #4ecdc4;
+      --gold-d: #33837d;
+      --teal: #4ecdc4;
+      --white: #f0ede8;
+      --muted: #8a8fa8;
+      --border: rgba(201, 168, 76, .15);
+      --glass: rgba(255, 255, 255, .03);
+      --glow-g: rgba(201, 168, 76, .12);
+      --glow-t: rgba(78, 205, 196, .10);
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Jost', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ================= RESET ================= */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+
+
+    /* ================= BASE ================= */
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: #090e16;
+      color: var(--text);
+      overflow-x: clip;
+      font-family: 'Inter', sans-serif;
+    }
+
+
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 55vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 130px 5vw 70px;
+    }
+
+    .hero-eyebrow {
+      font-size: .7rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+      transform: translateY(14px);
+      animation: revealUp .8s .3s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 300;
+      letter-spacing: .05em;
+      line-height: 1.08;
+      color: var(--white);
+      transform: translateY(20px);
+      animation: revealUp .9s .5s forwards;
+    }
+
+    .hero-line {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.6rem auto;
+      transform: scaleX(0);
+      animation: revealLine .7s .8s forwards;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: .08em;
+      max-width: 460px;
+      transform: translateY(14px);
+      animation: revealUp .8s 1s forwards;
+    }
+
+
+
+    /* ── MAIN CONTENT ── */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 5vw 6rem;
+    }
+
+    .section-group {
+      margin-bottom: 2.5rem;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .section-group.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      color: var(--white);
+    }
+
+    .policy-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem 2rem;
+      backdrop-filter: blur(10px);
+      transition: border-color .35s, box-shadow .35s, transform .35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .policy-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transition: opacity .4s;
+    }
+
+    .policy-card:hover {
+      border-color: rgba(201, 168, 76, .3);
+      box-shadow: 0 0 30px rgba(201, 168, 76, .06);
+      transform: translateY(-2px);
+    }
+
+    .policy-card:hover::before {
+      opacity: 1;
+    }
+
+    .policy-items {
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+    }
+
+    .policy-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .9rem;
+    }
+
+    .item-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: .55rem;
+      flex-shrink: 0;
+    }
+
+    .item-dot.teal {
+      background: var(--teal);
+    }
+
+    .item-dot.red {
+      background: #e05555;
+    }
+
+    .policy-item p {
+      font-size: .92rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .policy-item p strong {
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    .highlight-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(201, 168, 76, .08);
+      border: 1px solid rgba(201, 168, 76, .2);
+      border-radius: 100px;
+      padding: .35rem 1rem;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      color: var(--teal);
+      text-decoration: none;
+      font-size: .92rem;
+      border-bottom: 1px solid rgba(78, 205, 196, .3);
+      padding-bottom: 2px;
+      transition: color .3s, border-color .3s;
+    }
+
+    .wa-link:hover {
+      color: #fff;
+      border-color: #fff;
+    }
+
+    /* ── BRAND MESSAGE ── */
+    .brand-msg {
+      text-align: center;
+      padding: 4rem 2rem;
+      margin: 1rem 0 3rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transform: translateY(24px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .brand-msg.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .brand-msg blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.1rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.5;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .brand-msg cite {
+      display: block;
+      margin-top: 1.2rem;
+      font-size: .7rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+      transform: translateY(24px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .cta-section.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0, rgba(201, 168, 76, .06) 0%, transparent 65%);
+    }
+
+    .cta-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 400;
+      letter-spacing: .04em;
+      color: var(--white);
+      margin-bottom: .8rem;
+      position: relative;
+    }
+
+    .cta-section p {
+      font-size: .9rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      background: linear-gradient(135deg, #25d366, #1ebe5d);
+      color: #fff;
+      text-decoration: none;
+      padding: .85rem 2rem;
+      border-radius: 6px;
+      font-size: .82rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      transition: box-shadow .35s, transform .25s;
+      position: relative;
+    }
+
+    .btn-wa:hover {
+      box-shadow: 0 8px 30px rgba(37, 211, 102, .35);
+      transform: translateY(-2px);
+    }
+
+
+
+    /* ── ANIMATIONS ── */
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes revealFade {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes revealLine {
+      to {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes scrollPulse {
+
+      0%,
+      100% {
+        opacity: .3;
+        transform: scaleY(.8);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      footer {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+      }
+
+      .footer-copy {
+        text-align: center;
+      }
+
+      .policy-card {
+        padding: 1.4rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .section-title {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="stars"></div>
+  <style>
+    /* ================= STARS ================= */
+    #stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      animation: twinkle var(--d) ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: .2;
+        transform: scale(0.8);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.4);
+      }
+    }
+  </style>
+
+
+
+  <!-- Arrow -->
+  <button id="scrollTopBtn" aria-label="Scroll to top">
+    <div class="circle"></div>
+
+    <div class="ring">
+      <svg viewBox="0 0 52 52">
+        <circle id="progressCircle" cx="26" cy="26" r="23.5" />
+      </svg>
+    </div>
+
+    <svg class="arrow" viewBox="0 0 24 24">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <style>
+    /* ================= SCROLL-TOP BUTTON ================= */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity .4s ease, transform .4s ease;
+    }
+
+    #scrollTopBtn.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .circle {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(13, 27, 42, 0.85);
+      border: 1px solid rgba(201, 168, 76, 0.35);
+      backdrop-filter: blur(10px);
+      transition: border-color .3s, background .3s, box-shadow .3s;
+    }
+
+    #scrollTopBtn:hover .circle {
+      background: rgba(78, 205, 196, 0.1);
+      border-color: var(--teal);
+      box-shadow: 0 0 20px rgba(78, 205, 196, 0.2);
+    }
+
+    #scrollTopBtn .arrow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 18px;
+      height: 18px;
+      transition: transform .3s ease;
+    }
+
+    #scrollTopBtn .arrow path {
+      stroke: var(--gold);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      transition: stroke .3s;
+    }
+
+    #scrollTopBtn:hover .arrow {
+      transform: translate(-50%, calc(-50% - 3px));
+    }
+
+    #scrollTopBtn:hover .arrow path {
+      stroke: var(--teal);
+    }
+
+    .ring {
+      position: absolute;
+      inset: 0;
+    }
+
+    .ring svg {
+      width: 100%;
+      height: 100%;
+      rotate: -90deg;
+    }
+
+    .ring circle {
+      fill: none;
+      stroke: var(--teal);
+      stroke-width: 2;
+      stroke-linecap: round;
+      opacity: .7;
+    }
+  </style>
+  <script>
+    const starsEl = document.getElementById('stars');
+    const colors = ["#00f0ff", "#00ffcc", "#ffffff", "#ffd700", "#7b68ee", "#00bfff", "#ff9f1c"];
+
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+
+      const c = colors[Math.floor(Math.random() * colors.length)];
+
+      s.style.cssText = `
+    width:${Math.random() < .5 ? 1 : 2}px;
+    height:${Math.random() < .5 ? 1 : 2}px;
+    top:${Math.random() * 100}%;
+    left:${Math.random() * 100}%;
+    --d:${(Math.random() * 3 + 1.5).toFixed(1)}s;
+    animation-delay:${(Math.random() * 3).toFixed(1)}s;
+    background:${c};
+    box-shadow:0 0 6px ${c},0 0 12px ${c};
+  `;
+
+      starsEl.appendChild(s);
+    }
+
+
+    /* ================= SCROLL TOP ================= */
+    const btn = document.getElementById('scrollTopBtn');
+    const circle = document.getElementById('progressCircle');
+
+    const C = 2 * Math.PI * 23.5;
+    circle.style.strokeDasharray = C;
+    circle.style.strokeDashoffset = C;
+
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+      const progress = scrolled / maxScroll;
+
+      circle.style.strokeDashoffset = C * (1 - progress);
+
+      btn.classList.toggle('visible', scrolled > 100);
+    });
+
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-logo">SARY</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="collection.html">Collection</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="reduce.html">Return Policy</a></li>
+      <li><a href="offers.html">Offers</a></li>
+    </ul>
+  </nav>
+  <style>
+    /* ─── NAV ────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 60px;
+      border-bottom: 1px solid transparent;
+      transition: background .5s, border-color .5s, padding .5s;
+    }
+
+    nav.scrolled {
+      background: rgba(7, 16, 26, .85);
+      backdrop-filter: blur(18px);
+      border-color: var(--border);
+      padding: 18px 60px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      color: #7b7474;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: .7rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      position: relative;
+      transition: color .3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--teal);
+      transition: width .4s var(--ease-silk);
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* tablet */
+    @media (max-width: 900px) {
+      nav {
+        padding: 20px 32px;
+      }
+
+      nav.scrolled {
+        padding: 14px 32px;
+      }
+
+      .nav-links {
+        gap: 24px;
+      }
+
+    }
+
+    /* mobile */
+    @media (max-width: 600px) {
+      nav {
+        padding: 16px 20px;
+      }
+
+      nav.scrolled {
+        padding: 12px 20px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .nav-links a {
+        font-size: .6rem;
+        letter-spacing: .14em;
+      }
+
+      .nav-logo {
+        font-size: 1.2rem;
+      }
+
+    }
+  </style>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">SARY — Customer Care</p>
+    <h1>Return Policy</h1>
+    <div class="hero-line"></div>
+    <p class="hero-sub">Simple, clear, and made for your comfort.</p>
+
+
+  </section>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- 1. Returns & Exchanges -->
+    <div class="section-group reveal">
+      <div class="section-label">
+        <div class="section-icon">🔁</div>
+        <h2 class="section-title">Returns & Exchanges</h2>
+      </div>
+      <div class="policy-card">
+        <div class="policy-items">
+          <div class="policy-item">
+            <div class="item-dot"></div>
+            <p>You may return or exchange your order within <strong>14 days</strong> from the order date.</p>
+          </div>
+          <div class="policy-item">
+            <div class="item-dot"></div>
+            <p>Both <strong>returns</strong> and <strong>exchanges</strong> are available — we're here to make it right.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Product Condition -->
+    <div class="section-group reveal">
+      <div class="section-label">
+        <div class="section-icon">📦</div>
+        <h2 class="section-title">Product Condition</h2>
+      </div>
+      <div class="policy-card">
+        <div class="policy-items">
+          <div class="policy-item">
+            <div class="item-dot teal"></div>
+            <p>Items must be <strong>unused</strong> and in their original state.</p>
+          </div>
+          <div class="policy-item">
+            <div class="item-dot teal"></div>
+            <p>Items must <strong>not</strong> have been washed.</p>
+          </div>
+          <div class="policy-item">
+            <div class="item-dot teal"></div>
+            <p>Original <strong>tags and packaging</strong> must be intact and attached.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Shipping -->
+    <div class="section-group reveal">
+      <div class="section-label">
+        <div class="section-icon">🚚</div>
+        <h2 class="section-title">Shipping Responsibility</h2>
+      </div>
+      <div class="policy-card">
+        <div class="policy-items">
+          <div class="policy-item">
+            <div class="item-dot"></div>
+            <p>If the item has <strong>no defects</strong>, return shipping costs are covered by the customer.</p>
+          </div>
+          <div class="policy-item">
+            <div class="item-dot teal"></div>
+            <p>If the item has a <strong>manufacturing defect or problem</strong>, SARY covers all shipping costs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Non-Returnable -->
+    <div class="section-group reveal">
+      <div class="section-label">
+        <div class="section-icon">❌</div>
+        <h2 class="section-title">Non-Returnable Cases</h2>
+      </div>
+      <div class="policy-card">
+        <div class="policy-items">
+          <div class="policy-item">
+            <div class="item-dot red"></div>
+            <p>Items that have been <strong>used</strong>.</p>
+          </div>
+          <div class="policy-item">
+            <div class="item-dot red"></div>
+            <p>Items that have been <strong>washed</strong>.</p>
+          </div>
+          <div class="policy-item">
+            <div class="item-dot red"></div>
+            <p>Items that were <strong>damaged after delivery</strong> due to customer handling.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Refund -->
+    <div class="section-group reveal">
+      <div class="section-label">
+        <div class="section-icon">💳</div>
+        <h2 class="section-title">Refund Method</h2>
+      </div>
+      <div class="policy-card">
+        <div class="policy-items">
+          <div class="policy-item">
+            <div class="item-dot teal"></div>
+            <p>All refunds are processed exclusively via <strong>Vodafone Cash</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. How to Request -->
+    <div class="section-group reveal">
+      <div class="section-label">
+        <div class="section-icon">📲</div>
+        <h2 class="section-title">How to Request a Return</h2>
+      </div>
+      <div class="policy-card">
+        <div class="highlight-pill">WhatsApp Only</div>
+        <div class="policy-items">
+          <div class="policy-item">
+            <div class="item-dot"></div>
+            <p>Contact us exclusively via <strong>WhatsApp</strong> — we do not accept phone calls for return requests.
+            </p>
+          </div>
+          <div class="policy-item">
+            <div class="item-dot teal"></div>
+            <p>
+              Reach us at&nbsp;
+              <a class="wa-link" href="https://wa.me/201061322696" target="_blank" rel="noopener">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                +20 106 132 2696
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRAND MESSAGE -->
+    <div class="brand-msg reveal">
+      <blockquote>
+        "We stand behind every piece we create — your satisfaction defines us."
+      </blockquote>
+      <cite>— SARY's Classic</cite>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section reveal">
+      <h2>Need help with your order?</h2>
+      <p>Our team is ready to assist you through WhatsApp.</p>
+      <a class="btn-wa" href="https://wa.me/201061322696" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        Contact us on WhatsApp
+      </a>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer-cta">
+    <div class="fcta-label">Exclusive Access</div>
+    <h2 class="fcta-title" style="color: white;">
+      Wear the<br><em>Difference</em>
+    </h2>
+    <a href="collection.html" class="btn-shop">
+      <span>View Full Collection</span>
+      <span class="btn-arrow">→</span>
+    </a>
+    <div class="cta-rule">
+      <div class="cta-rule-line"></div>
+      <div class="cta-rule-mark">◆</div>
+      <div class="cta-rule-line"></div>
+    </div>
+    <style>
+      .cta-rule {
+        margin-top: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+      }
+
+      .cta-rule-line {
+        flex: 1;
+        max-width: 200px;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .cta-rule-mark {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 300;
+        color: rgba(201, 168, 76, .4);
+        letter-spacing: .3em;
+      }
+    </style>
+    <div class="fcta-social">
+      <div class="divider-line"></div>
+      Follow us on Instagram —
+      <a href="https://www.instagram.com/sarry.eg?igsh=c2dkaGxtZTJrbWVn">@sary__eg</a>
+      <div class="divider-line"></div>
+    </div>
+    <div class="fcta-copy">© 2025 Sary's Classic. All rights reserved.</div>
+  </footer>
+
+  <style>
+    /* ================= FOOTER CTA ================= */
+    #footer-cta {
+      position: relative;
+      z-index: 1;
+      padding: 100px 40px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .fcta-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .fcta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 36px;
+    }
+
+    .fcta-title em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    .btn-shop {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 36px;
+      background: transparent;
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: color .35s, box-shadow .35s;
+      margin: 0 auto;
+    }
+
+    .btn-shop:hover {
+      box-shadow: 0 0 10px #00d4c8, 0 0 20px #00d4c8, 0 0 40px #00d4c8;
+    }
+
+    .btn-arrow {
+      font-size: 16px;
+      transition: transform .3s;
+    }
+
+    .btn-shop:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    .fcta-social {
+      margin-top: 48px;
+      font-size: 11px;
+      letter-spacing: .2em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .fcta-social a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    .fcta-copy {
+      margin-top: 50px;
+      font-size: 10px;
+      letter-spacing: .1em;
+      color: rgba(120, 134, 168, .4);
+    }
+  </style>
+
+</body>
+
+</html>
